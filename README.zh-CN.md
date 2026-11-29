@@ -6,22 +6,22 @@
 
 # skill-family-engineering-kit
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 开发与 CI 阶段使用的工程工具包。**恰好四个**顶层命令，没有第五个：
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-随 Foundation 0.39.3 锁步补丁发布，优化中文说明与公开文档站示例，保持四大顶层命令与全部工程检查接口兼容。
+随 Foundation 0.39.4 锁步前移发布：同步工程工具包版本坐标至 0.39.4，保持四大顶层命令与全部 Profile SPI 契约兼容。
 
 **变更**
 
-- 锁步前移版本坐标至 0.39.3，优化中文安装、排障说明及公开站点契约示例。
+- 锁步前移版本坐标至 0.39.4，保持四大顶层命令与 Profile SPI 边界不变。
 
 **升级说明**
 
-与其余 0.39.3 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持不变。
+与其余 0.39.4 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持不变。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 治理检查（0.22.0）
@@ -62,7 +62,7 @@ Kit 是「工程阶段」层，依赖 Harness 与 Contracts。它只做四件事
 
 ## 安装与最小示例
 
-在正式发布前，如需对本地 `0.39.3` 源码候选做已授权的开发验证，可先将三个工作树包打包到同一临时目录并构建隔离消费者环境，避免误装线上旧版：
+在正式发布前，如需对本地 `0.39.4` 源码候选做已授权的开发验证，可先将三个工作树包打包到同一临时目录并构建隔离消费者环境，避免误装线上旧版：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -70,21 +70,21 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
-待精确版本 `0.39.3` 在公共 registry 正式可用后，直接按精确版本安装并调用：
+待精确版本 `0.39.4` 在公共 registry 正式可用后，直接按精确版本安装并调用：
 
 ```sh
-npm install --save-dev skill-family-engineering-kit@0.39.3
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale zh-CN --uses ./uses.json
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit projection --root <repo>
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit check --root <repo>
+npm install --save-dev skill-family-engineering-kit@0.39.4
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit --help
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale zh-CN --uses ./uses.json
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit projection --root <repo>
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit check --root <repo>
 ```
 
-上述命令依次演示查看帮助、生成空目录骨架、只读盘点存量能力、执行受管投影与运行工程诊断。`0.39.3` 正式上架后，也可以不在目标仓库预装依赖，直接用 `npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help` 查看帮助。
+上述命令依次演示查看帮助、生成空目录骨架、只读盘点存量能力、执行受管投影与运行工程诊断。`0.39.4` 正式上架后，也可以不在目标仓库预装依赖，直接用 `npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit --help` 查看帮助。
 
 ### 工程声明调用（自 0.24.0 提供）
 

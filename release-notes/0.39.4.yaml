@@ -1,0 +1,15 @@
+version: 0.39.4
+date: 2026-11-30
+locales:
+  zh-CN:
+    summary: 随 Foundation 0.39.4 锁步前移发布：同步工程工具包版本坐标至 0.39.4，保持四大顶层命令与全部 Profile SPI 契约兼容。
+    upgradeNotes: 与其余 0.39.4 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持不变。
+    changes:
+      changed:
+        - 锁步前移版本坐标至 0.39.4，保持四大顶层命令与 Profile SPI 边界不变。
+  en:
+    summary: Lockstep 0.39.4 release advancing package version coordinate while preserving all four top-level CLI commands and Profile SPI contracts.
+    upgradeNotes: Adopt in lockstep with all 0.39.4 units; the four top-level CLI commands and Profile SPI remain unchanged.
+    changes:
+      changed:
+        - Advances package version coordinate to 0.39.4 in lockstep with no CLI or Profile SPI changes.

@@ -5,22 +5,22 @@
 
 # skill-family-engineering-kit
 
-<!-- release-skill:release-version: 0.39.3 -->
+<!-- release-skill:release-version: 0.39.4 -->
 
 An engineering toolkit used in development and CI. There are **exactly four** top-level commands, and no fifth:
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.3** (2026-11-29)
+**0.39.4** (2026-11-30)
 
-Lockstep 0.39.3 patch release refining Chinese documentation and public site examples while preserving all four top-level CLI commands and Profile SPI contracts.
+Lockstep 0.39.4 release advancing package version coordinate while preserving all four top-level CLI commands and Profile SPI contracts.
 
 **Changed**
 
-- Advances package version coordinate to 0.39.3 in lockstep and refines Chinese documentation and public site examples.
+- Advances package version coordinate to 0.39.4 in lockstep with no CLI or Profile SPI changes.
 
 **Upgrade Notes**
 
-Adopt in lockstep with all 0.39.3 units; the four top-level CLI commands and Profile SPI remain unchanged.
+Adopt in lockstep with all 0.39.4 units; the four top-level CLI commands and Profile SPI remain unchanged.
 <!-- release-skill:managed:end id=latest-release -->
 
 ## Governance Check (0.22.0)
@@ -63,7 +63,7 @@ Kit is the "engineering stage" layer, depending on the Harness and Contracts. It
 
 ## Installation and Minimal Example
 
-Before the formal publication of version 0.39.3, authorized development verification may use a local source candidate. This validation is conditional and does not imply current registry availability. The following steps demonstrate how to package and test the candidate locally using tarballs, ensuring no accidental selection of older releases such as the previously published 0.39.2.
+Before the formal publication of version 0.39.4, authorized development verification may use a local source candidate. This validation is conditional and does not imply current registry availability. The following steps demonstrate how to package and test the candidate locally using tarballs, ensuring no accidental selection of older releases such as the previously published 0.39.3.
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -71,23 +71,23 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.4.tgz" "$pack_dir/skill-family-harness-node-0.39.4.tgz" "$pack_dir/skill-family-engineering-kit-0.39.4.tgz")
 ```
 
 This approach validates the working-tree candidate in a fresh consumer project. Third-party dependencies may still be downloaded from the registry.
 
-Only after version 0.39.3 is formally available in the public registry do the following installation and execution examples apply:
+Only after version 0.39.4 is formally available in the public registry do the following installation and execution examples apply:
 
 ```sh
-npm install --save-dev skill-family-engineering-kit@0.39.3
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale en --uses ./uses.json
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit projection --root <repo>
-npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit check --root <repo>
+npm install --save-dev skill-family-engineering-kit@0.39.4
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit --help
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale en --uses ./uses.json
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit projection --root <repo>
+npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit check --root <repo>
 ```
 
-These commands demonstrate help output, skeleton generation, read-only inventory listing, managed-fact projection, and diagnostics for engineering inconsistencies. Once the exact registry version is published, the help command can be invoked without pre-installing the Kit in the target project: `npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help`.
+These commands demonstrate help output, skeleton generation, read-only inventory listing, managed-fact projection, and diagnostics for engineering inconsistencies. Once the exact registry version is published, the help command can be invoked without pre-installing the Kit in the target project: `npm exec --package=skill-family-engineering-kit@0.39.4 -- skill-family-kit --help`.
 
 ### Engineering declarations (available since 0.24.0)
 

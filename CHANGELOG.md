@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.4 locale=en baseline=sha256:7c1246ae78220e418412c061f0abd2cfcd864bd8be05835b98f953bd9467f2e7 -->
+## [0.39.4] - 2026-11-30
+
+Lockstep 0.39.4 release advancing package version coordinate while preserving all four top-level CLI commands and Profile SPI contracts.
+
+### Changed
+
+- Advances package version coordinate to 0.39.4 in lockstep with no CLI or Profile SPI changes.
+
+### Upgrade Notes
+
+Adopt in lockstep with all 0.39.4 units; the four top-level CLI commands and Profile SPI remain unchanged.
+<!-- release-skill:changelog:end version=0.39.4 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.3 locale=en baseline=sha256:e12547967972c8b31c845b6f8a2b3e560f5b1517e8f1c934226a0eb6837da5b7 -->
 ## [0.39.3] - 2026-11-29
 

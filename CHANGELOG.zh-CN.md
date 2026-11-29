@@ -1,5 +1,20 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.4 locale=zh-CN baseline=sha256:2bb532731a7263dc58f929331ef43fa824e947ea0de6be44aa1873a98d2521fe -->
+## [0.39.4] - 2026-11-30
+
+随 Foundation 0.39.4 锁步前移发布：同步工程工具包版本坐标至 0.39.4，保持四大顶层命令与全部 Profile SPI 契约兼容。
+
+### 变更
+
+- 锁步前移版本坐标至 0.39.4，保持四大顶层命令与 Profile SPI 边界不变。
+
+### 升级说明
+
+与其余 0.39.4 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持不变。
+<!-- release-skill:changelog:end version=0.39.4 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.3 locale=zh-CN baseline=sha256:ffd1be5e34463f3eb8655e6d239d6a28f1c952a1948796d7e8c01ba202a8770d -->
 ## [0.39.3] - 2026-11-29
 
