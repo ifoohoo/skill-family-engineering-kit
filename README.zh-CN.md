@@ -6,26 +6,22 @@
 
 # skill-family-engineering-kit
 
-<!-- release-skill:release-version: 0.39.2 -->
+<!-- release-skill:release-version: 0.39.3 -->
 
 开发与 CI 阶段使用的工程工具包。**恰好四个**顶层命令，没有第五个：
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.39.2** (2026-11-26)
+**0.39.3** (2026-11-29)
 
-随 Foundation 0.39.2 锁步更新：离线 Quickstart Profile Bundle 投影新增纳入 professional-conclusion、session-trace-bundle 与 orchestration-blueprint 三项 Foundation Schema 的预编译校验器。
-
-**新增**
-
-- 离线 Quickstart Profile Bundle 生成器纳入 professional-conclusion、session-trace-bundle 与 orchestration-blueprint 的独立校验投影。
+随 Foundation 0.39.3 锁步补丁发布，优化中文说明与公开文档站示例，保持四大顶层命令与全部工程检查接口兼容。
 
 **变更**
 
-- 锁步对齐 0.39.2 发布版本坐标。
+- 锁步前移版本坐标至 0.39.3，优化中文安装、排障说明及公开站点契约示例。
 
 **升级说明**
 
-与其余 0.39.2 发布单元锁步采用；四个顶层 CLI 命令边界保持不变。
+与其余 0.39.3 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持不变。
 <!-- release-skill:managed:end id=latest-release -->
 
 ## 治理检查（0.22.0）
@@ -64,9 +60,9 @@ Foundation 本身不发起网络请求，但绑定的 executable 仍可能联网
 
 Kit 是「工程阶段」层，依赖 Harness 与 Contracts。它只做四件事：为新项目生成精确骨架、对存量仓做只读采用盘点、把受管事实机械投影到目标、对工程不一致做只读诊断。`report` 与 `host` 是挂接在四个命令下的子动作，不改变「四命令」的边界。所有写动作都经 Harness 的原子收容写，失败不留半成品。
 
-## 安装和最小示例
+## 安装与最小示例
 
-在正式发布前，若需对本地 0.39.2 源码候选进行已授权的开发验证，可使用以下方式。为确保本地验证环境使用与工作树一致的 0.39.2 版本，避免误用已发布的旧版 0.39.0，需执行以下命令打包并构建隔离的验证环境。
+在正式发布前，如需对本地 `0.39.3` 源码候选做已授权的开发验证，可先将三个工作树包打包到同一临时目录并构建隔离消费者环境，避免误装线上旧版：
 
 ```sh
 pack_dir="$(mktemp -d)"
@@ -74,21 +70,21 @@ pack_dir="$(mktemp -d)"
 (cd packages/skill-family-harness-node && pnpm pack --pack-destination "$pack_dir")
 (cd packages/skill-family-engineering-kit && pnpm pack --pack-destination "$pack_dir")
 mkdir "$pack_dir/consumer" && (cd "$pack_dir/consumer" && npm init -y)
-(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.2.tgz" "$pack_dir/skill-family-harness-node-0.39.2.tgz" "$pack_dir/skill-family-engineering-kit-0.39.2.tgz")
+(cd "$pack_dir/consumer" && npm install "$pack_dir/skill-family-contracts-0.39.3.tgz" "$pack_dir/skill-family-harness-node-0.39.3.tgz" "$pack_dir/skill-family-engineering-kit-0.39.3.tgz")
 ```
 
-当精确版本 0.39.2 已在公共 registry 中正式可用时，可直接通过以下命令进行安装与执行。
+待精确版本 `0.39.3` 在公共 registry 正式可用后，直接按精确版本安装并调用：
 
 ```sh
-npm install --save-dev skill-family-engineering-kit@0.39.2
-npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit --help
-npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
-npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale zh-CN --uses ./uses.json
-npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit projection --root <repo>
-npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit check --root <repo>
+npm install --save-dev skill-family-engineering-kit@0.39.3
+npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help
+npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit scaffold --root <empty-dir> --project-id my-project
+npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit adopt-plan --root <repo> --list-capabilities --all --scope all --locale zh-CN --uses ./uses.json
+npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit projection --root <repo>
+npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit check --root <repo>
 ```
 
-各命令分别用于查看工具帮助信息、生成项目骨架、执行只读盘点以识别项目能力与配置、生成受管事实投影、执行诊断检查以发现工程配置中的不一致项。在 0.39.2 正式可用后，也可不预先安装 Kit，直接使用 `npm exec --package=skill-family-engineering-kit@0.39.2 -- skill-family-kit --help` 查看帮助。
+上述命令依次演示查看帮助、生成空目录骨架、只读盘点存量能力、执行受管投影与运行工程诊断。`0.39.3` 正式上架后，也可以不在目标仓库预装依赖，直接用 `npm exec --package=skill-family-engineering-kit@0.39.3 -- skill-family-kit --help` 查看帮助。
 
 ### 工程声明调用（自 0.24.0 提供）
 

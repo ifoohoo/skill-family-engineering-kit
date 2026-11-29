@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.3 locale=en baseline=sha256:e12547967972c8b31c845b6f8a2b3e560f5b1517e8f1c934226a0eb6837da5b7 -->
+## [0.39.3] - 2026-11-29
+
+Lockstep 0.39.3 patch release refining Chinese documentation and public site examples while preserving all four top-level CLI commands and Profile SPI contracts.
+
+### Changed
+
+- Advances package version coordinate to 0.39.3 in lockstep and refines Chinese documentation and public site examples.
+
+### Upgrade Notes
+
+Adopt in lockstep with all 0.39.3 units; the four top-level CLI commands and Profile SPI remain unchanged.
+<!-- release-skill:changelog:end version=0.39.3 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.2 locale=en baseline=sha256:64307b213c4ee667afaea71bbb8e5c38716fc8661e99544756133b1d95e058f9 -->
 ## [0.39.2] - 2026-11-26
 
