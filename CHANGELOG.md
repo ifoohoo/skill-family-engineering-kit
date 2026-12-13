@@ -1,5 +1,24 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.39.5 locale=en baseline=sha256:7ffe83d6f7675d3a230a2731bdc6b333482be1522958cbbf26f11f52f3d5a1e5 -->
+## [0.39.5] - 2026-12-13
+
+Foundation 0.39.5 release adding the -workspace projectId suffix guard and neutral dual-repo naming convention (IDEA-0001), plus Studio CSRF compatibility in runtime monitor registration.
+
+### Added
+
+- Rejects explicit projectId values ending in -workspace (SFC2003), strips -workspace when inferring projectId from directory basenames, documents the organization-neutral <projectId>-workspace / <projectId> convention in docs/git-lifecycle.md, and returns a non-breaking workspaceNaming summary.
+
+### Fixed
+
+- Handles Studio 403 INVALID_CSRF_TOKEN in registerViaHttpOrLocal by fetching a token from GET /api/studio/driver/csrf and retrying monitor registration.
+
+### Upgrade Notes
+
+Adopt in lockstep with all 0.39.5 units; the four top-level CLI commands and Profile SPI remain backwards compatible.
+<!-- release-skill:changelog:end version=0.39.5 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=en baseline=sha256:7c1246ae78220e418412c061f0abd2cfcd864bd8be05835b98f953bd9467f2e7 -->
 ## [0.39.4] - 2026-11-30
 

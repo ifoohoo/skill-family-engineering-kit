@@ -1863,7 +1863,7 @@ export async function createRuntimeMonitorServer({
   };
 }
 
-function loopbackJsonRequest({ port, method = "GET", path: reqPath = "/api/health", body = null, timeoutMs = 1500 }) {
+function loopbackJsonRequest({ port, method = "GET", path: reqPath = "/api/health", body = null, headers = {}, timeoutMs = 1500 }) {
   return new Promise((resolveReq, rejectReq) => {
     const payload = body !== null ? Buffer.from(JSON.stringify(body), "utf8") : null;
     const req = httpRequest({
@@ -1876,6 +1876,7 @@ function loopbackJsonRequest({ port, method = "GET", path: reqPath = "/api/healt
         Host: `${LOOPBACK_IPV4}:${port}`,
         ...(method !== "GET" && method !== "HEAD" ? { "X-Studio-Request": "1" } : {}),
         ...(payload ? { "Content-Type": "application/json", "Content-Length": payload.length } : {}),
+        ...headers,
       },
     }, (res) => {
       const chunks = [];
@@ -2153,13 +2154,36 @@ export async function ensureRuntimeMonitor(rawOptions = {}) {
   const registerViaHttpOrLocal = async (activePort) => {
     if (!hasTarget) return null;
     try {
-      const regRes = await loopbackJsonRequest({
+      let regRes = await loopbackJsonRequest({
         port: activePort,
         method: "POST",
         path: "/api/monitor/register",
         body: target,
         timeoutMs: Math.max(2000, timeoutMs),
       });
+      if (regRes.statusCode === 403 && regRes.body?.code === "INVALID_CSRF_TOKEN") {
+        const csrfRes = await loopbackJsonRequest({
+          port: activePort,
+          method: "GET",
+          path: "/api/studio/driver/csrf",
+          headers: { "X-Studio-Request": "1" },
+          timeoutMs: Math.max(2000, timeoutMs),
+        });
+        const rawToken = typeof csrfRes.body?.token === "string"
+          ? csrfRes.body.token
+          : (typeof csrfRes.body?.csrfToken === "string" ? csrfRes.body.csrfToken : "");
+        const csrfToken = rawToken.trim();
+        if (csrfRes.statusCode === 200 && csrfToken) {
+          regRes = await loopbackJsonRequest({
+            port: activePort,
+            method: "POST",
+            path: "/api/monitor/register",
+            body: { ...target, csrfToken },
+            headers: { "X-Studio-Csrf-Token": csrfToken },
+            timeoutMs: Math.max(2000, timeoutMs),
+          });
+        }
+      }
       if (regRes.statusCode === 403) {
         throw createForbiddenPathError(regRes.body?.error || "监控服务拒绝越界或敏感目标路径", 403);
       }

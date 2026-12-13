@@ -104,10 +104,26 @@ function assertProjectName(value) {
  */
 export function normalizeSkeletonInputs({ projectId, projectName, profileId, licensingProfile, licensingVariant, rootBasename }) {
   let resolvedId = projectId;
-  if (resolvedId === undefined || resolvedId === null) {
-    resolvedId = rootBasename;
+  const inferredFromBasename = resolvedId === undefined || resolvedId === null;
+  if (inferredFromBasename) {
+    if (
+      typeof rootBasename === "string" &&
+      rootBasename.endsWith("-workspace") &&
+      rootBasename.length > "-workspace".length
+    ) {
+      resolvedId = rootBasename.slice(0, -"-workspace".length);
+    } else {
+      resolvedId = rootBasename;
+    }
   }
   assertKebabId(resolvedId, "project id");
+  if (resolvedId.endsWith("-workspace")) {
+    const suggested = resolvedId.replace(/-workspace$/, "");
+    throw invalidParamsError(
+      `project id must not end with "-workspace" (pass bare id "${suggested || "<project-id>"}" so the workspace becomes "${resolvedId}")`,
+      { value: resolvedId },
+    );
+  }
   const name = projectName === undefined || projectName === null ? resolvedId : projectName;
   assertProjectName(name);
   const profile = profileId === undefined || profileId === null ? "generic" : profileId;
@@ -823,7 +839,7 @@ function renderAtomicWriteContractTest() {
   ].join("\n");
 }
 
-function renderGitLifecycle() {
+function renderGitLifecycle({ projectId }) {
   // MCR-020: the generated docs/git-lifecycle.md is the SINGLE complete Git
   // lifecycle guide of the scaffolded workspace. AGENTS.md keeps only the
   // safety baseline and a link here; README/help/quickstart link, never
@@ -832,12 +848,19 @@ function renderGitLifecycle() {
   // each needs its own explicit per-task authorization and none of them can
   // be derived from another (commit !=> push/tag/release; push !=>
   // tag/release/remote-branch deletion).
+  const privateWorkspace = workspaceName(projectId);
   return [
     "# Git lifecycle",
     "",
     "The single complete Git lifecycle guide of this workspace. AGENTS.md",
     "keeps only the safety baseline and a link here; README/help/quickstart",
     "link to this guide and never duplicate the process.",
+    "",
+    "## Repository naming convention",
+    "",
+    `- Private development workspace directory and repository: \`${privateWorkspace}\` (\`<projectId>-workspace\`), holding full development artifacts, tests, governance metadata, and local plans.`,
+    `- Public distribution/mirror repository (optional, when publishing publicly): \`${projectId}\` (\`<projectId>\`), holding only the reviewed public payload and never duplicating the \`-workspace\` suffix.`,
+    "- Keep `projectId` as the bare kebab-case identifier without `-workspace` so workspace names never become `<projectId>-workspace-workspace`.",
     "",
     "## Authorization boundary",
     "",
@@ -1109,7 +1132,7 @@ export async function describeSkeletonFiles(inputs) {
     {
       path: "docs/git-lifecycle.md",
       fileClass: "handwritten",
-      content: renderGitLifecycle(),
+      content: renderGitLifecycle({ projectId }),
     },
     { path: ".github/workflows/docs.yml", fileClass: "managed", content: renderDocsWorkflow() },
     { path: ".github/workflows/docs-deploy.yml", fileClass: "managed", content: renderDocsDeployWorkflow() },

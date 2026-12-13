@@ -173,6 +173,18 @@ export async function scaffoldTarget({ root, projectId, projectName, profileId, 
     root: resolvedRoot,
     resources: skeleton.files.map((file) => ({ path: file.path, role: "output" })),
   });
+  const expectedWorkspaceDir = `${inputs.projectId}-workspace`;
+  const actualTargetDir = path.basename(rootAbs);
+  const workspaceNaming = {
+    privateWorkspaceRepo: expectedWorkspaceDir,
+    publicMirrorRepo: inputs.projectId,
+    targetDirMatchesConvention: actualTargetDir === expectedWorkspaceDir,
+    ...(actualTargetDir !== expectedWorkspaceDir
+      ? {
+          advisory: `recommended private workspace directory name is "${expectedWorkspaceDir}" (paired with optional public mirror "${inputs.projectId}"); current target directory is "${actualTargetDir}"`,
+        }
+      : {}),
+  };
   return {
     kind: "skill-family.scaffold-result",
     schemaVersion: 1,
@@ -183,6 +195,7 @@ export async function scaffoldTarget({ root, projectId, projectName, profileId, 
       licensingVariant: skeleton.licensing.variant,
       contractsVersion: CONTRACTS_VERSION,
     },
+    workspaceNaming,
     files: written,
     verifications,
     closure: { digest: closure.digest, resourceCount: closure.resources.length },

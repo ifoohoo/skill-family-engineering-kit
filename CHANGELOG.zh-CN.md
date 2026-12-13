@@ -1,5 +1,24 @@
 # 变更日志
 
+<!-- release-skill:changelog:start version=0.39.5 locale=zh-CN baseline=sha256:7876081cd3427f3e403bbb92be4c1d22aee407fa9a371cd84e635a2367eacd1c -->
+## [0.39.5] - 2026-12-13
+
+随 Foundation 0.39.5 发布：脚手架新增 -workspace 后缀护栏与中立双仓命名约定（IDEA-0001），并修复运行期监控注册对 Studio CSRF 令牌的兼容。
+
+### 新增
+
+- scaffold 显式拒绝以 -workspace 结尾的 projectId（SFC2003），按目录推导时自动剥离 -workspace 后缀并在 docs/git-lifecycle.md 中固化组织中立的 <projectId>-workspace / <projectId> 双仓命名约定，同时在返回结果补充非破坏性 workspaceNaming 字段。
+
+### 修复
+
+- check monitor register 在向 Studio HTTP 端点注册遭遇 403 INVALID_CSRF_TOKEN 时自动经 GET /api/studio/driver/csrf 获取一次性令牌并重试。
+
+### 升级说明
+
+与其余 0.39.5 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持向后兼容。
+<!-- release-skill:changelog:end version=0.39.5 locale=zh-CN -->
+
+
 <!-- release-skill:changelog:start version=0.39.4 locale=zh-CN baseline=sha256:2bb532731a7263dc58f929331ef43fa824e947ea0de6be44aa1873a98d2521fe -->
 ## [0.39.4] - 2026-11-30
 

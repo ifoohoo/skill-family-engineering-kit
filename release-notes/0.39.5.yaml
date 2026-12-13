@@ -1,0 +1,19 @@
+version: 0.39.5
+date: 2026-12-13
+locales:
+  zh-CN:
+    summary: 随 Foundation 0.39.5 发布：脚手架新增 -workspace 后缀护栏与中立双仓命名约定（IDEA-0001），并修复运行期监控注册对 Studio CSRF 令牌的兼容。
+    upgradeNotes: 与其余 0.39.5 发布单元锁步采用；四个顶层 CLI 命令与 Profile SPI 边界保持向后兼容。
+    changes:
+      added:
+        - scaffold 显式拒绝以 -workspace 结尾的 projectId（SFC2003），按目录推导时自动剥离 -workspace 后缀并在 docs/git-lifecycle.md 中固化组织中立的 <projectId>-workspace / <projectId> 双仓命名约定，同时在返回结果补充非破坏性 workspaceNaming 字段。
+      fixed:
+        - check monitor register 在向 Studio HTTP 端点注册遭遇 403 INVALID_CSRF_TOKEN 时自动经 GET /api/studio/driver/csrf 获取一次性令牌并重试。
+  en:
+    summary: Foundation 0.39.5 release adding the -workspace projectId suffix guard and neutral dual-repo naming convention (IDEA-0001), plus Studio CSRF compatibility in runtime monitor registration.
+    upgradeNotes: Adopt in lockstep with all 0.39.5 units; the four top-level CLI commands and Profile SPI remain backwards compatible.
+    changes:
+      added:
+        - Rejects explicit projectId values ending in -workspace (SFC2003), strips -workspace when inferring projectId from directory basenames, documents the organization-neutral <projectId>-workspace / <projectId> convention in docs/git-lifecycle.md, and returns a non-breaking workspaceNaming summary.
+      fixed:
+        - Handles Studio 403 INVALID_CSRF_TOKEN in registerViaHttpOrLocal by fetching a token from GET /api/studio/driver/csrf and retrying monitor registration.
